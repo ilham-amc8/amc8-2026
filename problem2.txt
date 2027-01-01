@@ -1,0 +1,29 @@
+### Problem 2
+In the array shown below, three $3\text{s}$ are surrounded by $2\text{s}$, which are in turn surrounded by a border of $1\text{s}$. What is the sum of the numbers in the array?
+
+    1  1  1  1  1  1  1
+    1  2  2  2  2  2  1
+    1  2  3  3  3  2  1
+    1  2  2  2  2  2  1
+    1  1  1  1  1  1  1
+
+**(A)** 49 &nbsp;&nbsp; **(B)** 51 &nbsp;&nbsp; **(C)** 53 &nbsp;&nbsp; **(D)** 55 &nbsp;&nbsp; **(E)** 57
+
+### Answer
+**(C) 53**
+
+### Explanation (Layering Trick)
+Imagine the numbers are **stacked layers of blocks** (like a pyramid):
+
+1. **Bottom layer (all numbers contribute $+1$):**
+   The entire grid is $5 \text{ rows} \times 7 \text{ columns} = 35$.
+2. **Middle layer (remove the outer border of $1\text{s}$; remaining numbers contribute an extra $+1$):**
+   The inner rectangle is $3 \text{ rows} \times 5 \text{ columns} = 15$.
+3. **Top layer (the three $3\text{s}$ in the center contribute an extra $+1$):**
+   The center row is $1 \text{ row} \times 3 \text{ columns} = 3$.
+
+Add the layers together:
+$$\text{Total} = (5 \times 7) + (3 \times 5) + (1 \times 3) = 35 + 15 + 3 = \mathbf{53}$$
+
+*General formula for a layered $m \times n$ rectangle:*
+$$\text{Total} = (m \times n) + (m-2)(n-2) + (m-4)(n-4) + \dots$$

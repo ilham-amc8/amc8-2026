@@ -1,0 +1,44 @@
+### Problem 1
+Evaluate the expression:
+$$1 + 2 - 3 + 4 + 5 - 6 + 7 + 8 - 9 + 10 + 11 - 12$$
+
+### Answer
+**18**
+
+---
+
+### Explanation
+
+There are two fast equation-based ways to solve this—both are great for teaching Grade 6 students preparing for the AMC 8:
+
+#### Method 1: Grouping in Threes (Visual & Fastest for Short Series)
+Notice the repeating pattern of $(+, +, -)$. Group every three consecutive numbers together:
+$$(1 + 2 - 3) + (4 + 5 - 6) + (7 + 8 - 9) + (10 + 11 - 12)$$
+
+Each group simplifies cleanly:
+$$0 + 3 + 6 + 9 = 18$$
+
+*General rule:* For any group starting at $k$, the sum is $k + (k+1) - (k+2) = k - 1$.
+
+---
+
+#### Method 2: Total Sum Minus Twice the Negatives (Best for Long Series)
+If the sequence goes much further (like up to $99$), use a general formula:
+
+1. **Sum of all numbers ($1$ to $n$):**
+   $$S_{\text{total}} = \frac{n(n+1)}{2}$$
+   For $n = 12$:
+   $$S_{\text{total}} = \frac{12 \times 13}{2} = 78$$
+
+2. **Sum of the negative numbers (multiples of $d$):**
+   With $k = \lfloor \frac{n}{d} \rfloor$ (the number of multiples of $d$ from $1$ to $n$):
+   $$S_{\text{minus}} = d \times \frac{k(k+1)}{2}$$
+   Here, $d = 3$ and $k = \frac{12}{3} = 4$:
+   $$S_{\text{minus}} = 3 \times \frac{4 \times 5}{2} = 3 \times 10 = 30$$
+
+3. **Final result (subtract twice!):**
+   Because the negative numbers were already *added* into $S_{\text{total}}$, we must subtract them **twice** (once to cancel out the $+$ sign, and once to apply the $-$ sign):
+   $$\text{Final Result} = S_{\text{total}} - 2 \times S_{\text{minus}} = 78 - 2(30) = 78 - 60 = 18$$
+
+   *Simplified formula (after canceling the $2$ and $/2$):*
+   $$\text{Final Result} = \frac{n(n+1)}{2} - d \cdot k(k+1)$$

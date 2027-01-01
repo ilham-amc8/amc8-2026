@@ -1,0 +1,44 @@
+### Problem 3
+Haruki has a piece of wire that is $24$ centimeters long. He wants to bend it to form each of the following shapes, one at a time:
+* A regular hexagon with side length $5\text{ cm}$.
+* A square with area $36\text{ cm}^2$.
+* A right triangle whose legs are $6$ and $8\text{ cm}$ long.
+
+Which of the shapes can Haruki make?
+
+**(A)** Triangle only
+**(B)** Hexagon and square only
+**(C)** Hexagon and triangle only
+**(D)** Square and triangle only
+**(E)** Hexagon, triangle, and square
+
+![AMC 8 Problem 3: Haruki's 24 cm Wire Bending Challenge](problem3_illustration.jpg)
+
+### Answer
+**(D) Square and triangle only**
+
+### Explanation
+To determine which shapes Haruki can make with a $24\text{ cm}$ wire, calculate the **perimeter** of each shape and check if it is $24\text{ cm}$ or less ($P \le 24$):
+
+1. **Regular Hexagon (side length $5\text{ cm}$):**
+   A regular hexagon has $6$ equal sides:
+   $$P = 6 \times s = 6 \times 5 = 30\text{ cm}$$
+   Since $30\text{ cm} > 24\text{ cm}$, the wire is too short. **Cannot make.**
+
+2. **Square (area $36\text{ cm}^2$):**
+   First, find the side length $s$ from the area formula $A = s^2$:
+   $$s^2 = 36 \implies s = \sqrt{36} = 6\text{ cm}$$
+   Now calculate the perimeter:
+   $$P = 4 \times s = 4 \times 6 = 24\text{ cm}$$
+   Since $24\text{ cm} = 24\text{ cm}$, the wire fits exact. **Can make.**
+
+3. **Right Triangle (legs $6\text{ cm}$ and $8\text{ cm}$):**
+   Use the Pythagorean theorem ($a^2 + b^2 = c^2$) to find the hypotenuse $c$:
+   $$6^2 + 8^2 = c^2 \implies 36 + 64 = c^2 \implies c^2 = 100 \implies c = 10\text{ cm}$$
+   *(AMC 8 Shortcut: Recognize the $3\text{-}4\text{-}5$ right triangle scaled by $2$, giving $6\text{-}8\text{-}10$.)*
+
+   Now calculate the perimeter:
+   $$P = 6 + 8 + 10 = 24\text{ cm}$$
+   Since $24\text{ cm} = 24\text{ cm}$, the wire fits exact. **Can make.**
+
+Haruki can make the **square and triangle only**.
